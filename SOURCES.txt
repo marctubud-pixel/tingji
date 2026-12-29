@@ -1,0 +1,15 @@
+听记 本机语音转写
+
+普通话声音模型
+k2-fsa · sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tree/763e4e5169ede1a08c65ee03b20ee6adb797ad0a
+https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2
+按 Apache License 2.0 分发，全文见 Apache-2.0.txt。原模型 model.int8.onnx 按字节平均分为 zh0.bin 和 zh1.bin，顺序拼接后与上游权重完全一致，SHA-256 为 68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a。原 tokens.txt 按字节编码映射转换为 asr-worker.js 中的 tokenBytes 数组，不含测试录音。
+
+本机推理引擎
+Microsoft ONNX Runtime Web 1.22.0
+https://www.npmjs.com/package/onnxruntime-web/v/1.22.0
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+本地适配将原包 dist/ort-wasm-simd-threaded.mjs 的初始化程序并入 dist/ort.wasm.min.js，去除动态导入及不适用于本地 Blob 的相对地址解析。dist/ort-wasm-simd-threaded.wasm 未改动。按 MIT 许可分发，附 ONNX-License.txt 和 ONNX-ThirdPartyNotices.txt。当前使用单线程 WASM SIMD 执行，无需共享内存。
+
+HTTPS 版将两个模型文件及 WASM 文件拆成固定分块，在浏览器内按 pack.js 清单与 SHA-256 逐一校验并还原完整原件。
